@@ -14,7 +14,7 @@ if (!$isSignedIn):
 ?>
 <section class="page-intro page-intro-plan">
   <h1>Plan a practical Pakistan trip around your budget</h1>
-  <p>Explore curated destinations, compare trip ideas, and build a day-wise itinerary with indicative PKR estimates. This university MVP uses local, rule-based planning data and does not book travel.</p>
+  <p>Explore curated destinations, compare trip ideas, and build a day-wise itinerary with indicative PKR estimates from transparent planning rules.</p>
   <span class="hero-illustration" aria-hidden="true">✈️</span>
   <div class="action-row">
     <a class="btn" href="signup.php">Create an account to plan</a>
@@ -24,13 +24,13 @@ if (!$isSignedIn):
 <div class="grid-2">
   <section class="card">
     <h2>Explore Pakistan</h2>
-    <p>Browse mountain valleys, historic cities, and family-friendly destinations using a curated local dataset.</p>
+    <p>Browse mountain valleys, historic cities, and family-friendly destinations across Pakistan.</p>
     <a class="btn btn-outline" href="destinations.php">Browse destinations</a>
   </section>
   <section class="card">
     <h2>Indicative planning, not booking</h2>
     <p>Get a suggested itinerary and a budget breakdown for transport, accommodation, food, local transport, and activities. Costs are estimates, not live fares or quotes.</p>
-    <a class="btn" href="signup.php">Start planning</a>
+    <a class="btn" href="login.php?reason=planner">Sign in to plan</a>
   </section>
 </div>
 <?php
@@ -59,6 +59,12 @@ $interests = array(
     'adventure' => 'Adventure',
     'city sightseeing' => 'City sightseeing',
 );
+$requestedDestination = isset($_GET['destination']) && is_string($_GET['destination'])
+    ? trim($_GET['destination'])
+    : '';
+$selectedRegion = isset($regions[$requestedDestination])
+    ? $requestedDestination
+    : 'Any destination';
 ?>
 <section class="page-intro page-intro-plan">
   <h1>Plan a practical trip around your budget</h1>
@@ -76,7 +82,7 @@ $interests = array(
           <label for="region">Preferred destination or region</label>
           <select id="region" name="region" required>
             <?php foreach ($regions as $value => $label): ?>
-              <option value="<?php echo travel_html($value); ?>"><?php echo travel_html($label); ?></option>
+              <option value="<?php echo travel_html($value); ?>"<?php echo $selectedRegion === $value ? ' selected' : ''; ?>><?php echo travel_html($label); ?></option>
             <?php endforeach; ?>
           </select>
         </div>

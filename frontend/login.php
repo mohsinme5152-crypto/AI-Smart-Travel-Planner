@@ -12,7 +12,22 @@ $authAlternateHref = 'signup.php';
 $authAlternateLabel = 'Create account';
 $email = '';
 $errorMessage = '';
+$loginReason = $_SERVER['REQUEST_METHOD'] === 'POST'
+    ? (isset($_POST['reason']) && is_string($_POST['reason']) ? $_POST['reason'] : '')
+    : (isset($_GET['reason']) && is_string($_GET['reason']) ? $_GET['reason'] : '');
+$loginReason = in_array($loginReason, array('planner', 'plans'), true) ? $loginReason : '';
+$destination = $_SERVER['REQUEST_METHOD'] === 'POST'
+    ? (isset($_POST['destination']) && is_string($_POST['destination']) ? trim($_POST['destination']) : '')
+    : (isset($_GET['destination']) && is_string($_GET['destination']) ? trim($_GET['destination']) : '');
+if (strlen($destination) > 100) {
+    $destination = '';
+}
 $notice = isset($_GET['logged_out']) ? 'You have been signed out.' : '';
+if ($loginReason === 'planner') {
+    $notice = 'Please sign in to plan a trip.';
+} elseif ($loginReason === 'plans') {
+    $notice = 'Please sign in to view your plans.';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     travel_require_csrf();
@@ -35,7 +50,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user && $passwordMatches) {
                 travel_clear_auth_attempts('login', $email);
                 travel_login_user($user['id'], $user['email']);
-                header('Location: index.php');
+                $redirectUrl = 'index.php';
+                if ($destination !== '') {
+                    $redirectUrl .= '?' . http_build_query(
+                        array('destination' => $destination),
+                        '',
+                        '&',
+                        PHP_QUERY_RFC3986
+                    );
+                }
+                header('Location: ' . $redirectUrl);
                 exit;
             }
 
@@ -57,6 +81,8 @@ require __DIR__ . '/_auth_header.php';
   <?php if ($errorMessage !== ''): ?><div class="notice notice-error auth-alert" role="alert"><?php echo travel_html($errorMessage); ?></div><?php endif; ?>
   <form class="auth-form" method="post" action="login.php">
     <input type="hidden" name="csrf_token" value="<?php echo travel_html(travel_csrf_token()); ?>">
+    <input type="hidden" name="reason" value="<?php echo travel_html($loginReason); ?>">
+    <input type="hidden" name="destination" value="<?php echo travel_html($destination); ?>">
     <div class="field">
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="username" maxlength="254" value="<?php echo travel_html($email); ?>" required>

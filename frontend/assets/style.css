@@ -1040,6 +1040,21 @@ tbody tr:last-child td {
   font-size: 15px;
 }
 
+.auth-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  margin-left: auto;
+  padding: 0 24px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-nav a {
+  white-space: nowrap;
+}
+
 .auth-topbar-link {
   padding: 9px 16px;
   border: 1px solid #d5e0e8;
@@ -1536,8 +1551,19 @@ tbody tr:last-child td {
 
 @media (max-width: 720px) {
   .auth-topbar {
+    flex-wrap: wrap;
+    gap: 10px 16px;
     min-height: 64px;
     padding: 10px 16px;
+  }
+
+  .auth-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+    padding: 4px 0 0;
+    font-size: 13px;
   }
 
   .auth-topbar .brand {
@@ -1720,6 +1746,20 @@ tbody tr:last-child td {
 }
 
 .destination-content .destination-map-link {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.destination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.destination-actions .btn {
   min-height: 36px;
   padding: 8px 14px;
   font-size: 12px;

@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/_auth.php';
-travel_require_auth();
+travel_require_auth('plans');
 
 $activePage = 'plans';
 $pageTitle = 'My Plans | AI Smart Travel Planner';

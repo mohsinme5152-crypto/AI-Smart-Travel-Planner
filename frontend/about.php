@@ -1,7 +1,7 @@
 <?php
 $activePage = 'about';
 $pageTitle = 'About | AI Smart Travel Planner';
-$pageDescription = 'Learn about the student-built, Pakistan-focused AI Smart Travel Planner prototype and its rule-based recommendations, itinerary, and indicative estimates.';
+$pageDescription = 'Learn about the student-built, Pakistan-focused travel planner and its rule-based recommendations, itinerary, and indicative estimates.';
 $pageCanonicalPath = 'about.php';
 $pageRobots = 'index,follow';
 $pageSchema = array(
@@ -16,13 +16,13 @@ require __DIR__ . '/_header.php';
 ?>
 <section class="page-intro page-intro-about">
   <h1>About this project</h1>
-  <p>A student-built travel planning prototype focused on practical, budget-aware trip ideas.</p>
+  <p>A student-built Pakistan travel planner for practical, budget-aware trip ideas.</p>
   <span class="hero-illustration" aria-hidden="true">🧭</span>
 </section>
 
 <section class="card about-card about-project">
   <h2>About the project</h2>
-  <p>AI Smart Travel Planner is a university Agile MVP demonstrating how specialized planning components can work together to recommend destinations, estimate costs, and create day-wise itineraries.</p>
+  <p>This project combines curated destination data with rule-based suggestions, indicative cost estimates, and day-wise itineraries. It does not use a machine-learning model or an external AI service.</p>
   <p>The prototype focuses on Pakistan destinations and indicative PKR costs. It is a planning aid, not a travel provider or booking service.</p>
 </section>
 

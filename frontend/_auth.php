@@ -235,10 +235,13 @@ function travel_is_authenticated()
     return isset($_SESSION['travel_user_id']) && (int) $_SESSION['travel_user_id'] > 0;
 }
 
-function travel_require_auth()
+function travel_require_auth($reason = '')
 {
     if (!travel_is_authenticated()) {
-        header('Location: login.php');
+        $loginUrl = in_array($reason, array('planner', 'plans'), true)
+            ? 'login.php?reason=' . $reason
+            : 'login.php';
+        header('Location: ' . $loginUrl);
         exit;
     }
     header('Cache-Control: no-store, private');

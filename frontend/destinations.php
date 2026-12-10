@@ -172,6 +172,18 @@ require __DIR__ . '/_header.php';
       <?php
       $destinationName = isset($destination['name']) ? (string) $destination['name'] : 'Destination';
       $destinationProvince = isset($destination['province']) ? (string) $destination['province'] : 'Pakistan';
+      $destinationMinDays = max(1, (int) (isset($destination['min_days']) ? $destination['min_days'] : 1));
+      $destinationMaxDays = max($destinationMinDays, (int) (isset($destination['max_days']) ? $destination['max_days'] : $destinationMinDays));
+      $baseCostPerDay = isset($destination['base_cost_per_day']) && is_numeric($destination['base_cost_per_day'])
+          ? (int) $destination['base_cost_per_day']
+          : 0;
+      $destinationPlanUrl = ($isAuthenticated ? 'index.php?' : 'login.php?reason=planner&')
+          . http_build_query(
+              array('destination' => $destinationName),
+              '',
+              '&',
+              PHP_QUERY_RFC3986
+          );
       $destinationPhoto = null;
       $destinationScenes = array(
           'murree' => '🌲',
@@ -222,15 +234,21 @@ require __DIR__ . '/_header.php';
             <p class="destination-photo-credit"><a href="<?php echo travel_html($destinationPhoto['source']); ?>" target="_blank" rel="noopener noreferrer">Photo: <?php echo travel_html($destinationPhoto['credit']); ?></a> · <a href="<?php echo travel_html($destinationPhoto['license_url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo travel_html($destinationPhoto['license']); ?></a></p>
           <?php endif; ?>
           <p>
-            <span class="badge"><?php echo (int) (isset($destination['min_days']) ? $destination['min_days'] : 1); ?>–<?php echo (int) (isset($destination['max_days']) ? $destination['max_days'] : 1); ?> days</span>
+            <span class="badge"><?php echo $destinationMinDays; ?>–<?php echo $destinationMaxDays; ?> days</span>
             <span class="badge"><?php echo travel_html(isset($destination['budget_tier']) ? ucfirst($destination['budget_tier']) : 'Budget info unavailable'); ?></span>
           </p>
+          <?php if ($baseCostPerDay > 0): ?>
+            <p class="destination-estimate">Base estimate: Rs. <?php echo number_format($baseCostPerDay * $destinationMinDays); ?>–<?php echo number_format($baseCostPerDay * $destinationMaxDays); ?> per person for <?php echo $destinationMinDays; ?>–<?php echo $destinationMaxDays; ?> days; excludes intercity transport.</p>
+          <?php endif; ?>
           <?php if (!empty($destination['interest_tags']) && is_array($destination['interest_tags'])): ?>
             <div class="tag-list" aria-label="Interests">
               <?php foreach ($destination['interest_tags'] as $tag): ?><span class="tag"><?php echo travel_html($tag); ?></span><?php endforeach; ?>
             </div>
           <?php endif; ?>
-          <a class="btn destination-map-link" href="<?php echo travel_html($destinationMapUrl); ?>" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+          <div class="destination-actions">
+            <a class="btn" href="<?php echo travel_html($destinationPlanUrl); ?>">Plan this trip</a>
+            <a class="btn btn-outline destination-map-link" href="<?php echo travel_html($destinationMapUrl); ?>" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+          </div>
         </div>
       </article>
     <?php endforeach; ?>

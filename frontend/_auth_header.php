@@ -22,10 +22,15 @@ $authAlternateLabel = isset($authAlternateLabel) ? $authAlternateLabel : 'Sign i
 </head>
 <body class="auth-screen">
 <header class="auth-topbar">
-  <a class="brand" href="login.php">
+  <a class="brand" href="index.php" aria-label="AI Smart Travel Planner home">
     <span class="brand-mark" aria-hidden="true">✈</span>
     <span>AI Smart Travel Planner</span>
   </a>
+  <nav class="auth-nav" aria-label="Main navigation">
+    <a href="index.php">Home</a>
+    <a href="destinations.php">Destinations</a>
+    <a href="about.php">About</a>
+  </nav>
   <a class="auth-topbar-link" href="<?php echo travel_html($authAlternateHref); ?>"><?php echo travel_html($authAlternateLabel); ?></a>
 </header>
 <main class="auth-main">

@@ -29,7 +29,7 @@ if (
     $canonicalUrl = rtrim($publicBaseUrl, '/') . '/' . ltrim($pageCanonicalPath, '/');
 }
 $navItems = array(
-    'plan' => array('label' => 'Plan a Trip', 'href' => 'index.php', 'icon' => '✈'),
+    'plan' => array('label' => 'Plan a Trip', 'href' => $isAuthenticated ? 'index.php' : 'login.php?reason=planner', 'icon' => '✈'),
     'destinations' => array('label' => 'Destinations', 'href' => 'destinations.php', 'icon' => '📍'),
     'plans' => array('label' => 'My Plans', 'href' => 'my_plans.php', 'icon' => '🗂️'),
     'about' => array('label' => 'About', 'href' => 'about.php', 'icon' => 'ℹ️'),
@@ -78,7 +78,7 @@ if (!function_exists('travel_html')) {
     </nav>
     <p class="sidebar-note">Pakistan-focused<br>Indicative estimates only</p>
     <div class="sidebar-discovery" aria-hidden="true">
-      <span class="sidebar-discovery-label">Explore the world<br>with AI</span>
+      <span class="sidebar-discovery-label">Explore Pakistan<br>with smart planning</span>
       <span class="sidebar-globe"></span>
       <span class="sidebar-flight">✈</span>
     </div>
