@@ -16,4 +16,15 @@ sed "s/__PORT__/${port}/g" \
 a2ensite travel-planner
 
 mkdir -p /data
+chown www-data:www-data /data
+chmod 700 /data
+
+auth_db="${TRAVEL_AUTH_DB:-/data/travel_planner_auth.sqlite}"
+for file in "$auth_db" "$auth_db-wal" "$auth_db-shm"; do
+    if [ -f "$file" ]; then
+        chown www-data:www-data "$file"
+        chmod 600 "$file"
+    fi
+done
+
 exec /usr/bin/supervisord -n -c /etc/supervisor/supervisord.conf

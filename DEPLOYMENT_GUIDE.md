@@ -36,7 +36,7 @@ The root `Dockerfile` builds one service containing:
 - PHP authentication SQLite and Python plans SQLite stored on the same persistent `/data` volume.
 - A shared bearer token for PHP-to-FastAPI requests.
 
-The Streamlit demonstration is not started in the cloud. It remains local-only because it does not implement the PHP account ownership controls. The app has no background job/worker requirement.
+The Streamlit demonstration is not started in the cloud. It remains local-only because it does not implement the PHP account ownership controls. The entrypoint gives Apache/PHP access to the mounted `/data` volume and its auth SQLite files. The app has no background job/worker requirement.
 
 ## Before starting
 
@@ -159,6 +159,7 @@ Search engines decide whether and when to index a site; sitemap submission and t
 | Railway reports no open port / health check fails | Keep the Dockerfile and `PORT` variable unchanged. Check build/start logs for Apache or Supervisor errors. The service root `/` is the health endpoint. |
 | Pages load but planning says API unavailable | Confirm `TRAVEL_API_BASE_URL=http://127.0.0.1:8000`, confirm the API process is running in logs, and verify `TRAVEL_API_TOKEN` is present in the service variables. |
 | API returns 401 | PHP and FastAPI must receive the exact same `TRAVEL_API_TOKEN`. Re-save the variable and redeploy. |
+| Sign-in, sign-up, or recovery says the service is unavailable | Confirm `TRAVEL_AUTH_DB` points inside the mounted `/data` volume and redeploy so the entrypoint can set the auth database permissions. Check startup logs if it still fails. |
 | Saved plans vanish after redeploy | Confirm the volume is attached at `/data` and both database environment paths begin with `/data/`. |
 | Old user accounts exist but no saved plans appear | Upload both local databases as a pair; `user_plans` ownership rows live in the PHP auth database, while the actual plan payloads live in the Python database. |
 | First request is slow | Railway Free sleeps when idle. Wait for the cold start; the service resumes on the next request. The API cURL timeout is set to 30 seconds for this reason. |
