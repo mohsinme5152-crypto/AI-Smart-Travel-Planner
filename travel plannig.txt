@@ -1,0 +1,32 @@
+AI Smart Travel Planner
+=======================
+
+backend/
+  api.py                       FastAPI endpoints
+  main.py                      Local-only Streamlit prototype
+  data/destinations.json       Curated Pakistan destination dataset
+  modules/
+    budget.py                  Indicative PKR estimate calculations
+    chatbot.py                 Offline rule-based travel assistant
+    database.py                SQLite saved-plan storage and migration
+    itinerary.py               Rule-based itinerary builder
+    planner.py                 Planning coordinator
+    recommender.py             Rule-based destination ranking
+  tests/                       Python unit and API contract tests
+
+frontend/
+  _auth.php                    PHP sessions, accounts, CSRF, and ownership
+  _header.php / _footer.php    Shared application layout
+  api_client.php               PHP cURL client for FastAPI
+  chat_api.php                 CSRF-checked chat proxy to FastAPI
+  chatbot.php                  Floating travel-assistant widget
+  index.php / results.php      Trip form and generated plan
+  destinations.php             Public curated destination directory
+  my_plans.php                 Account-filtered saved plans
+  assets/                      Styles, scripts, local photos, and chatbot.js
+
+deploy/
+  Container process and Apache configuration for the Railway Docker deployment
+
+The project also includes local-development instructions, deployment and audit
+reports, SEO guidance, and root-level Git/Docker ignore and Apache access rules.

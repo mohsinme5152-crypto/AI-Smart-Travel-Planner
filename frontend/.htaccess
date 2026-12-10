@@ -1,0 +1,10 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+<FilesMatch "(?i)\.(?:db|sqlite|sqlite3|env|log|ini|py|pyc)$">
+  Require all denied
+</FilesMatch>

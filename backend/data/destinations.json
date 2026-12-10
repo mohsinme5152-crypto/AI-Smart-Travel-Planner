@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Murree",
+    "province": "Punjab",
+    "interest_tags": ["nature", "family", "city sightseeing"],
+    "min_days": 2,
+    "max_days": 3,
+    "budget_tier": "budget",
+    "base_cost_per_day": 4000,
+    "description": "Hill station near Islamabad, ideal for short family trips."
+  },
+  {
+    "name": "Naran / Kaghan",
+    "province": "Khyber Pakhtunkhwa",
+    "interest_tags": ["nature", "adventure", "family"],
+    "min_days": 3,
+    "max_days": 5,
+    "budget_tier": "balanced",
+    "base_cost_per_day": 5500,
+    "description": "Valleys, lakes and jeep tracks; popular summer destination."
+  },
+  {
+    "name": "Hunza",
+    "province": "Gilgit-Baltistan",
+    "interest_tags": ["nature", "adventure", "history"],
+    "min_days": 5,
+    "max_days": 7,
+    "budget_tier": "balanced",
+    "base_cost_per_day": 6500,
+    "description": "Mountain scenery, forts and culture; long trip required."
+  },
+  {
+    "name": "Skardu",
+    "province": "Gilgit-Baltistan",
+    "interest_tags": ["nature", "adventure"],
+    "min_days": 5,
+    "max_days": 7,
+    "budget_tier": "balanced",
+    "base_cost_per_day": 7000,
+    "description": "Lakes, deserts and trekking base for Karakoram."
+  },
+  {
+    "name": "Swat",
+    "province": "Khyber Pakhtunkhwa",
+    "interest_tags": ["nature", "history", "family"],
+    "min_days": 3,
+    "max_days": 5,
+    "budget_tier": "budget",
+    "base_cost_per_day": 5000,
+    "description": "Rivers, valleys and Buddhist heritage sites."
+  },
+  {
+    "name": "Lahore",
+    "province": "Punjab",
+    "interest_tags": ["history", "food", "city sightseeing"],
+    "min_days": 2,
+    "max_days": 3,
+    "budget_tier": "budget",
+    "base_cost_per_day": 4500,
+    "description": "Mughal architecture, bazaars and famous food streets."
+  },
+  {
+    "name": "Islamabad",
+    "province": "Capital Territory",
+    "interest_tags": ["city sightseeing", "family", "nature"],
+    "min_days": 1,
+    "max_days": 2,
+    "budget_tier": "budget",
+    "base_cost_per_day": 4000,
+    "description": "Museums, hills and planned city sightseeing."
+  },
+  {
+    "name": "Karachi",
+    "province": "Sindh",
+    "interest_tags": ["city sightseeing", "food", "history"],
+    "min_days": 2,
+    "max_days": 4,
+    "budget_tier": "balanced",
+    "base_cost_per_day": 5000,
+    "description": "Coastal city, seafood, museums and beaches."
+  },
+  {
+    "name": "Multan",
+    "province": "Punjab",
+    "interest_tags": ["history", "food"],
+    "min_days": 1,
+    "max_days": 2,
+    "budget_tier": "budget",
+    "base_cost_per_day": 3500,
+    "description": "Shrines, old city and local cuisine."
+  },
+  {
+    "name": "Peshawar",
+    "province": "Khyber Pakhtunkhwa",
+    "interest_tags": ["history", "food"],
+    "min_days": 1,
+    "max_days": 2,
+    "budget_tier": "budget",
+    "base_cost_per_day": 3800,
+    "description": "Qissa Khwani bazaar, museums and historic gates."
+  }
+]

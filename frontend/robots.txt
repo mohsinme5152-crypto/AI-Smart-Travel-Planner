@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /save_plan.php
+Disallow: /delete_plan.php
+
+Sitemap: https://smarttravelplanner.mooo.com/sitemap.xml

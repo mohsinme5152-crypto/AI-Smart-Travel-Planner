@@ -1,0 +1,8 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ frontend/ [R=302,L]
+  RewriteRule ^frontend(?:/|$) - [L]
+  RewriteRule ^ - [F,L]
+</IfModule>

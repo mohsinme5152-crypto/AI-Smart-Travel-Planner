@@ -1,0 +1,12 @@
+.git
+.venv
+.vscode
+**/__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
